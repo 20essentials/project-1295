@@ -1,0 +1,62 @@
+---
+import Camera from './Camera.astro';
+---
+
+<Camera />
+
+<div class='app'>
+  <div class='image-content'>
+    <div class='image-container'>
+      <div class='images'>
+        <div class='product product-1' data-grid='img-1'></div>
+        <div class='product product-2' data-grid='img-2'></div>
+        <div class='product product-3' data-grid='img-3'></div>
+        <div class='product product-4' data-grid='img-4'></div>
+      </div>
+    </div>
+  </div>
+  <div class='main-content'>
+    <h1>iPhone 13 Pro</h1>
+    <h2>$1,099</h2>
+    <div class='description'>
+      <p>
+        iPhone 13 Pro. The biggest Pro camera system upgrade ever. Super Retina
+        XDR display with ProMotion for a faster, more responsive feel.
+        Lightning-fast A15 Bionic chip. Superfast 5G.1 Durable design and a huge
+        leap in battery life.
+      </p>
+      <p>
+        The all-new iPhone 13 Series unleashes the power of T-Mobile’s 5G network,
+        tapping into Extended Range 5G for broad coverage and Ultra Capacity 5G
+        for super-fast speeds in more places. Thanks to the new Ultra Capacity 5G
+        icon, shown for the first time on the iPhone 13, you'll be able to see
+        when you're located in an area with 5GUC coverage. All data plans include
+        access to 5G with T-Mobile. Explore iPhone 13 specifications, reviews, and
+        shop the available colors and storage sizes today.
+      </p>
+    </div>
+    <div class='button'>Add To Cart</div>
+  </div>
+</div>
+
+<script>
+  import { gsap } from 'gsap';
+  import { Flip } from 'gsap/Flip';
+
+  gsap.registerPlugin(Flip);
+
+  const products = gsap.utils.toArray<HTMLElement>('.product');
+  let active = products[0];
+
+  products.forEach(el =>
+    el.addEventListener('click', () => {
+      if (el === active) return;
+      const state = Flip.getState(products);
+      const prev = active!.dataset.grid;
+      active!.dataset.grid = el.dataset.grid || '';
+      el.dataset.grid = prev || 'img-1';
+      active = el;
+      Flip.from(state, { duration: 0.3, absolute: true, ease: 'power1.inOut' });
+    })
+  );
+</script>

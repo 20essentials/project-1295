@@ -1,0 +1,164 @@
+* {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@font-face {
+  font-family: 'Pontano Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/pontano.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+  position: relative;
+}
+
+body {
+  font-family: 'Pontano Sans', sans-serif;
+  font-size: 1.17vmax;
+  line-height: 1.5;
+  color: #888;
+  background: #fff;
+  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,
+h2 {
+  color: #333;
+  font-weight: normal;
+  margin: 1.82vmax 0 1.04vmax 0;
+}
+
+h1 {
+  font-size: 2.6vmax;
+}
+
+h2 {
+  font-size: 2.21vmax;
+  margin: 0;
+}
+
+.app {
+  margin: auto;
+  padding: 1.04vmax;
+  padding-top: 3.13vmax;
+  max-width: 78.13vmax;
+  width: 100%;
+  display: flex;
+  background-color: #fff;
+}
+
+.main-content {
+  padding-left: 1.56vmax;
+  flex: 1;
+}
+
+.image-content {
+  width: 100%;
+  max-width: 26.04vmax;
+}
+
+.description {
+  border-top: 0.07vmax solid #e3dddd;
+  margin: 2.08vmax 0;
+}
+
+.button {
+  position: relative;
+  display: inline-block;
+  background: #3e3e3f;
+  color: #fff;
+  border: none;
+  border-radius: 0;
+  padding: 1.3vmax 2.6vmax;
+  font-size: 1.04vmax;
+  letter-spacing: 0.07vmax;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.image-container::before {
+  float: left;
+  padding-top: 133.76623376623376%;
+  content: '';
+}
+
+.image-container::after {
+  display: block;
+  content: '';
+  clear: both;
+}
+
+.images {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0.52vmax;
+  grid-template-areas:
+    'img-1 img-1 img-1'
+    'img-1 img-1 img-1'
+    'img-1 img-1 img-1'
+    'img-2 img-3 img-4';
+}
+
+.product {
+  background-size: contain;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #fff;
+  cursor: pointer;
+  border: 0.07vmax solid #e3dddd;
+  will-change: transform;
+}
+
+.product[data-grid='img-1'] {
+  grid-area: img-1;
+  z-index: 1;
+  cursor: default;
+}
+
+.product[data-grid='img-2'] {
+  grid-area: img-2;
+}
+
+.product[data-grid='img-2'] {
+  grid-area: img-3;
+}
+
+.product[data-grid='img-4'] {
+  grid-area: img-4;
+}
+
+.product-1 {
+  background-image: url(/assets/iphone-1.webp);
+}
+
+.product-2 {
+  background-image: url(/assets/iphone-2.webp);
+}
+
+.product-3 {
+  background-image: url(/assets/iphone-3.webp);
+}
+
+.product-4 {
+  background-image: url(/assets/iphone-4.webp);
+}
+
+
